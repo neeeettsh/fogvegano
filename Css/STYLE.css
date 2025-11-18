@@ -1,0 +1,83 @@
+/* Estilos do Cardápio com rolagem horizontal */
+.cardapio {
+    padding: 40px 0;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.cardapio-container {
+    display: flex;
+    overflow-x: auto;  /* Permite rolagem horizontal */
+    scroll-snap-type: x mandatory;  /* Faz os cards pararem de forma suave no centro ao rolar */
+    gap: 10px;  /* Espaçamento entre os cards */
+}
+
+.card {
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    width: 200px; /* Tamanho fixo para os cards */
+    text-align: center;
+    scroll-snap-align: center; /* Faz com que cada card "encaixe" no centro ao rolar */
+    flex-shrink: 0; /* Impede que o card encolha */
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Container de rolagem com setas */
+.carousel-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.carousel-prev, .carousel-next {
+    background-color: transparent;
+    border: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 10;
+}
+
+.carousel-prev {
+    left: 10px;
+}
+
+.carousel-next {
+    right: 10px;
+}
+
+.carousel-prev img, .carousel-next img {
+    width: 40px;  /* Largura das setas */
+    height: 40px; /* Altura das setas */
+}
+
+.carousel-prev:hover img, .carousel-next:hover img {
+    opacity: 0.7;  /* Efeito de hover nas setas */
+}
+
+/* Adicionar Responsividade para dispositivos móveis */
+@media (max-width: 768px) {
+    .cardapio-container {
+        flex-wrap: nowrap;  /* Garante que os cards fiquem numa linha */
+    }
+
+    .card {
+        width: 150px;  /* Menor largura para caber mais cards na tela */
+    }
+
+    .carousel-prev, .carousel-next {
+        font-size: 20px;  /* Menor tamanho das setas */
+        padding: 10px;
+    }
+}
